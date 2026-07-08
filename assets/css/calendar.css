@@ -1,0 +1,179 @@
+/* assets/css/calendar.css */
+
+/* Calendar Wrapper */
+.calendar-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-4);
+  background: var(--bg-glass-card);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-6);
+  padding-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.calendar-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.calendar-month-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+.calendar-controls {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--spacing-2);
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: var(--spacing-2) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Day Cell */
+.calendar-day {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: var(--spacing-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  cursor: pointer;
+  background: transparent;
+  transition: all var(--transition-fast);
+}
+
+.calendar-day:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-glass-hover);
+}
+
+/* Out of Month / Empty Days */
+.calendar-day.empty {
+  opacity: 0.25;
+  cursor: default;
+  pointer-events: none;
+}
+
+.calendar-day-num {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+}
+
+.calendar-day:hover .calendar-day-num {
+  color: var(--text-primary);
+}
+
+/* Today Marker */
+.calendar-day.today {
+  background: rgba(var(--accent-color-rgb), 0.05);
+  border-color: rgba(var(--accent-color-rgb), 0.3);
+}
+
+.calendar-day.today .calendar-day-num {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/* Selected Filter Marker */
+.calendar-day.active {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(var(--accent-color-rgb), 0.35);
+}
+
+.calendar-day.active .calendar-day-num {
+  color: var(--text-on-accent);
+}
+
+/* Activity Dots container inside Day cell */
+.calendar-dots {
+  display: flex;
+  gap: 3px;
+  justify-content: flex-start;
+  width: 100%;
+  padding-top: 2px;
+}
+
+.calendar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+}
+
+.calendar-dot.created {
+  background-color: var(--accent-color);
+  box-shadow: 0 0 4px rgba(var(--accent-color-rgb), 0.5);
+}
+
+.calendar-dot.locked {
+  background-color: #f59e0b; /* Amber */
+  box-shadow: 0 0 4px rgba(245, 158, 11, 0.5);
+}
+
+.calendar-dot.unlocked {
+  background-color: #10b981; /* Emerald */
+  box-shadow: 0 0 4px rgba(16, 185, 129, 0.5);
+}
+
+.calendar-day.active .calendar-dot {
+  background-color: var(--text-on-accent);
+  box-shadow: none;
+}
+
+/* Legend Info below Calendar */
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-6);
+  margin-top: var(--spacing-6);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--border-light);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+}
+
+.legend-dot.created { background: var(--accent-color); }
+.legend-dot.locked { background: #f59e0b; }
+.legend-dot.unlocked { background: #10b981; }
+.legend-dot.today { border: 1px solid var(--accent-color); background: rgba(var(--accent-color-rgb), 0.1); }

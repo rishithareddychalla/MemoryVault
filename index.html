@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>ChronoVault – Digital Time Capsule</title>
+  <meta name="description" content="Preserve memories today and unlock them in the future. ChronoVault is a secure, premium digital time capsule featuring animated countdowns, galleries, timeline trails, and interactive maps.">
+  <meta name="author" content="ChronoVault Team">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/cards.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/timeline.css">
+  <link rel="stylesheet" href="assets/css/calendar.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Floating Blobs for Glassmorphism Atmosphere -->
+  <div class="ambient-blob blob-1"></div>
+  <div class="ambient-blob blob-2"></div>
+  <div class="ambient-blob blob-3"></div>
+
+  <!-- Confetti Particle Overlays -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-shell">
+    
+    <!-- Desktop Sidebar Navigation -->
+    <nav class="sidebar-nav" aria-label="Desktop Navigation">
+      <div class="logo-container">
+        <div class="logo-icon">⏳</div>
+        <span>ChronoVault</span>
+      </div>
+      
+      <ul class="nav-menu">
+        <li>
+          <a href="#" class="nav-link active" data-view="dashboard">
+            <span class="nav-icon">🏠</span> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link" data-view="vault">
+            <span class="nav-icon">📦</span> My Vault
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link" data-view="calendar">
+            <span class="nav-icon">📅</span> Calendar View
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link" data-view="timeline">
+            <span class="nav-icon">📈</span> Timeline View
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link" data-view="gallery">
+            <span class="nav-icon">🖼️</span> Media Gallery
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link" data-view="settings">
+            <span class="nav-icon">⚙️</span> Settings & Badges
+          </a>
+        </li>
+      </ul>
+      
+      <div class="nav-footer">
+        <p>ChronoVault v1.0.0</p>
+        <p style="margin-top: 4px;">Preserve Today. Unlock Tomorrow.</p>
+      </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-nav-bar" aria-label="Mobile Navigation">
+      <a href="#" class="nav-link active" data-view="dashboard">
+        <span class="mobile-nav-icon">🏠</span> Dashboard
+      </a>
+      <a href="#" class="nav-link" data-view="vault">
+        <span class="mobile-nav-icon">📦</span> Vault
+      </a>
+      <a href="#" class="nav-link" data-view="calendar">
+        <span class="mobile-nav-icon">📅</span> Calendar
+      </a>
+      <a href="#" class="nav-link" data-view="timeline">
+        <span class="mobile-nav-icon">📈</span> Timeline
+      </a>
+      <a href="#" class="nav-link" data-view="gallery">
+        <span class="mobile-nav-icon">🖼️</span> Gallery
+      </a>
+      <a href="#" class="nav-link" data-view="settings">
+        <span class="mobile-nav-icon">⚙️</span> Settings
+      </a>
+    </nav>
+
+    <!-- Core App Content Frame -->
+    <div class="content-wrapper">
+      
+      <!-- Top header bar with live Search input -->
+      <header class="top-header">
+        <div class="header-search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="global-search" class="input-field" placeholder="Search by title, tags or category... (Ctrl + F)" aria-label="Search Capsules">
+        </div>
+        <div style="display: flex; gap: var(--spacing-3); align-items: center;">
+          <button class="btn btn-primary" id="header-create-btn" onclick="openModal('modal-create')">+ Seal Capsule</button>
+        </div>
+      </header>
+
+      <main class="main-content-body">
+        
+        <!-- ==============================================
+             1. DASHBOARD VIEW PANEL
+             ============================================== -->
+        <section id="view-dashboard" class="view-panel active">
+          
+          <!-- Case A: Empty Database Landing Hero Screen -->
+          <div id="dashboard-landing-hero" style="display: none;">
+            <div class="flex-center" style="flex-direction: column; min-height: 60vh; text-align: center; gap: var(--spacing-6);">
+              <div class="glass-card" style="padding: var(--spacing-12); max-width: 700px; border: 1px solid rgba(var(--accent-color-rgb), 0.25); background: linear-gradient(135deg, rgba(var(--accent-color-rgb), 0.08) 0%, rgba(22, 22, 28, 0.6) 100%);">
+                <div style="font-size: var(--text-6xl); margin-bottom: var(--spacing-4); animation: float-slow 6s infinite ease-in-out;">⏳</div>
+                <h1 style="font-size: var(--text-5xl); font-family: var(--font-display); font-weight: 800; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: var(--spacing-2);">ChronoVault</h1>
+                <h2 style="font-size: var(--text-lg); font-weight: 500; color: var(--text-secondary); margin-bottom: var(--spacing-6);">Preserve Today. Unlock Tomorrow.</h2>
+                <p style="font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.6; max-width: 500px; margin: 0 auto var(--spacing-8) auto;">
+                  Create digital time capsules packed with files, images, voice logs and long note diaries. Encrypt them with local system timers that trigger celebrations once they cross your release threshold.
+                </p>
+                <div class="flex-center" style="gap: var(--spacing-4); flex-wrap: wrap;">
+                  <button class="btn btn-primary" id="hero-create-btn" style="padding: 1rem 2rem;">Seal Your First Capsule</button>
+                  <button class="btn btn-secondary" id="hero-explore-btn" style="padding: 1rem 2rem;">Explore Vault</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case B: Standard Stats Dashboard -->
+          <div id="dashboard-details-view" class="dashboard-layout" style="display: none;">
+            <div class="dashboard-main">
+              
+              <!-- Hero Welcome Banner -->
+              <div class="dashboard-hero">
+                <div class="hero-text">
+                  <h2 class="hero-title">Welcome to your ChronoVault</h2>
+                  <p class="hero-subtitle">Safeguard digital keepsakes securely. Time thresholds update live based on your system clock.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('modal-create')">+ Seal New Memory</button>
+              </div>
+
+              <!-- Statistics Widgets Cards Grid -->
+              <div class="stats-grid">
+                <div class="glass-card stat-card">
+                  <div class="stat-icon-wrapper">📦</div>
+                  <div class="stat-info">
+                    <span class="stat-val" id="stat-val-total">0</span>
+                    <span class="stat-lbl">Total Sealed</span>
+                  </div>
+                </div>
+                <div class="glass-card stat-card">
+                  <div class="stat-icon-wrapper" style="background:rgba(245, 158, 11, 0.1); color:#f59e0b;">🔒</div>
+                  <div class="stat-info">
+                    <span class="stat-val" id="stat-val-locked">0</span>
+                    <span class="stat-lbl">Locked Timer</span>
+                  </div>
+                </div>
+                <div class="glass-card stat-card">
+                  <div class="stat-icon-wrapper" style="background:rgba(16, 185, 129, 0.1); color:#10b981;">🔓</div>
+                  <div class="stat-info">
+                    <span class="stat-val" id="stat-val-unlocked">0</span>
+                    <span class="stat-lbl">Unlocked Open</span>
+                  </div>
+                </div>
+                <div class="glass-card stat-card">
+                  <div class="stat-icon-wrapper" style="background:rgba(239, 68, 68, 0.1); color:#ef4444;">❤️</div>
+                  <div class="stat-info">
+                    <span class="stat-val" id="stat-val-favorites">0</span>
+                    <span class="stat-lbl">Favorites Pins</span>
+                  </div>
+                </div>
+                <div class="glass-card stat-card" style="display:none;">
+                  <span class="stat-val" id="stat-val-archived">0</span>
+                  <span class="stat-val" id="stat-val-today-unlocks">0</span>
+                </div>
+              </div>
+
+              <!-- Chart.js Analysis Canvas Plots -->
+              <div class="charts-grid">
+                <div class="glass-card chart-card">
+                  <div class="chart-header">
+                    <h3 class="chart-title">Memory Categories</h3>
+                  </div>
+                  <div class="chart-wrapper">
+                    <canvas id="chart-categories"></canvas>
+                  </div>
+                </div>
+                <div class="glass-card chart-card">
+                  <div class="chart-header">
+                    <h3 class="chart-title">Vault Mood Index</h3>
+                  </div>
+                  <div class="chart-wrapper">
+                    <canvas id="chart-moods"></canvas>
+                  </div>
+                </div>
+                <div class="glass-card chart-card" style="grid-column: 1 / -1;">
+                  <div class="chart-header">
+                    <h3 class="chart-title">Activity Trail (Created vs Unlocked)</h3>
+                  </div>
+                  <div class="chart-wrapper">
+                    <canvas id="chart-activity"></canvas>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Dashboard Sidebar Recent Log Activities -->
+            <aside class="glass-card recent-activity-panel" aria-label="Recent activity log">
+              <h3 class="sidebar-title">⚡ Recent Vault Logs</h3>
+              <div class="activity-list" id="dashboard-activity-list">
+                <!-- Injected via JavaScript -->
+              </div>
+            </aside>
+          </div>
+
+        </section>
+
+        <!-- ==============================================
+             2. MY VAULT CAPSULES GRID VIEW PANEL
+             ============================================== -->
+        <section id="view-vault" class="view-panel">
+          
+          <!-- Filters Toolbar controller -->
+          <div class="glass-card" style="padding: var(--spacing-4); margin-bottom: var(--spacing-6); display: flex; flex-direction: column; gap: var(--spacing-4);">
+            <div style="display: flex; gap: var(--spacing-3); flex-wrap: wrap; align-items: center; justify-content: space-between;">
+              
+              <!-- Tab status selectors -->
+              <div style="display: flex; gap: var(--spacing-2); flex-wrap: wrap;" role="tablist" aria-label="Capsule Status Filters">
+                <button class="btn btn-secondary filter-tab active" data-state="all" role="tab" aria-selected="true">All</button>
+                <button class="btn btn-secondary filter-tab" data-state="locked" role="tab" aria-selected="false">🔒 Locked</button>
+                <button class="btn btn-secondary filter-tab" data-state="unlocked" role="tab" aria-selected="false">🔓 Unlocked</button>
+                <button class="btn btn-secondary filter-tab" data-state="soon" role="tab" aria-selected="false">⏳ Unlocks Soon</button>
+                <button class="btn btn-secondary filter-tab" data-state="favorites" role="tab" aria-selected="false">❤️ Favorites</button>
+                <button class="btn btn-secondary filter-tab" data-state="archived" role="tab" aria-selected="false">🗄️ Archived</button>
+                <button class="btn btn-secondary filter-tab" data-state="trash" role="tab" aria-selected="false" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.15);">🗑️ Trash</button>
+              </div>
+
+              <!-- Sorting select options -->
+              <div style="display: flex; gap: var(--spacing-2); align-items: center;">
+                <span class="form-label" style="margin-bottom: 0;">Sort:</span>
+                <select id="sort-by" class="input-field" style="width: 160px; padding: 0.5rem 2rem 0.5rem 1rem;" aria-label="Sort Capsules By">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="unlock-date">Unlock Date</option>
+                  <option value="created-date">Creation Date</option>
+                  <option value="alphabetical">Alphabetical</option>
+                  <option value="favorites">Favorites First</option>
+                </select>
+              </div>
+
+            </div>
+
+            <!-- Dropdown multi-field selector -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-4); border-top: 1px solid var(--border-light); padding-top: var(--spacing-4);">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="filter-category" class="form-label">Category</label>
+                <select id="filter-category" class="input-field" aria-label="Filter by Category">
+                  <option value="all">All Categories</option>
+                  <option value="personal">Personal</option>
+                  <option value="future-self">Future Self</option>
+                  <option value="predictions">Predictions</option>
+                  <option value="bucket-list">Bucket List</option>
+                  <option value="secret">Secret</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="filter-visibility" class="form-label">Visibility</label>
+                <select id="filter-visibility" class="input-field" aria-label="Filter by Visibility">
+                  <option value="all">All Visibilities</option>
+                  <option value="private">Private</option>
+                  <option value="public">Public</option>
+                </select>
+              </div>
+
+              <div style="display: flex; align-items: flex-end; justify-content: flex-end;">
+                <span class="form-label" id="vault-result-count" style="margin-bottom: var(--spacing-3); font-weight: 700; color: var(--accent-color);">Showing 0 capsule(s)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards Grid -->
+          <div class="capsule-grid" id="vault-grid">
+            <!-- Injected via JavaScript -->
+          </div>
+
+        </section>
+
+        <!-- ==============================================
+             3. HEATMAP CALENDAR PANEL
+             ============================================== -->
+        <section id="view-calendar" class="view-panel">
+          <div style="display: grid; grid-template-columns: 1fr; gap: var(--spacing-6);">
+            
+            <div class="calendar-wrapper glass-card" id="calendar-root">
+              <!-- Calendar grid renders here -->
+            </div>
+
+            <div class="glass-card" style="padding: var(--spacing-5);">
+              <h3 class="sidebar-title">📅 Capsules Related to Selected Day</h3>
+              <div id="calendar-details-list">
+                <!-- Day details render here -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==============================================
+             4. TIMELINE PANEL
+             ============================================== -->
+        <section id="view-timeline" class="view-panel">
+          <div class="timeline-container" id="timeline-root">
+            <!-- Timeline renders here -->
+          </div>
+        </section>
+
+        <!-- ==============================================
+             5. MEDIA GALLERY PANEL
+             ============================================== -->
+        <section id="view-gallery" class="view-panel">
+          <div id="gallery-root">
+            <!-- Grid masonry images injected here -->
+          </div>
+        </section>
+
+        <!-- ==============================================
+             6. SETTINGS & BADGES PANEL
+             ============================================== -->
+        <section id="view-settings" class="view-panel">
+          <div style="display: grid; grid-template-columns: 1fr; gap: var(--spacing-8);">
+            
+            <!-- Achievements Section Badges Grid -->
+            <div class="glass-card" style="padding: var(--spacing-6);">
+              <h2 style="font-family: var(--font-display); font-size: var(--text-lg); font-weight:800; border-bottom: 1px solid var(--border-light); padding-bottom: var(--spacing-3); margin-bottom: var(--spacing-6);">🏆 Achievement Medals</h2>
+              <div class="grid-3" id="achievements-badges-grid">
+                <!-- Achievements badging cards render here -->
+              </div>
+            </div>
+
+            <!-- General Configurations -->
+            <div class="glass-card" style="padding: var(--spacing-6); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--spacing-6);">
+              
+              <!-- Left side general settings -->
+              <div>
+                <h2 style="font-family: var(--font-display); font-size: var(--text-base); font-weight:800; border-bottom: 1px solid var(--border-light); padding-bottom: var(--spacing-2); margin-bottom: var(--spacing-4);">🎨 Personalization</h2>
+                
+                <div class="form-group">
+                  <label for="settings-theme" class="form-label">Theme Preference</label>
+                  <select id="settings-theme" class="input-field" aria-label="Theme Preference">
+                    <option value="auto">System Default (Auto)</option>
+                    <option value="dark">Dark Obsidian Mode</option>
+                    <option value="light">Light Minimal Mode</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="settings-accent" class="form-label">Custom Accent Theme Color</label>
+                  <div style="display: flex; gap: var(--spacing-3); align-items: center;">
+                    <input type="color" id="settings-accent" class="input-field" style="width:60px; height:42px; padding:0; border-radius:var(--radius-sm); cursor:pointer;" aria-label="Accent Color Picker">
+                    <span style="font-size: var(--text-xs); color: var(--text-secondary);">Click picker to apply a custom color theme.</span>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top: var(--spacing-6);">
+                  <label class="form-label">LocalStorage Footprint</label>
+                  <div class="glass" style="height: 10px; width:100%; overflow:hidden; border-radius: var(--radius-full); background: var(--bg-glass-input);">
+                    <div id="storage-gauge-bar" style="height:100%; width:0%; background: var(--accent-color); transition: width var(--transition-normal);"></div>
+                  </div>
+                  <span id="settings-storage-val" style="font-size: var(--text-xs); color: var(--text-secondary); display:block; margin-top:2px;">0 Bytes of 5MB used</span>
+                </div>
+              </div>
+
+              <!-- Right side general actions (JSON, backups, wipes) -->
+              <div style="border-left: 1px solid var(--border-light); padding-left: var(--spacing-6);">
+                <h2 style="font-family: var(--font-display); font-size: var(--text-base); font-weight:800; border-bottom: 1px solid var(--border-light); padding-bottom: var(--spacing-2); margin-bottom: var(--spacing-4);">💾 Backup Operations</h2>
+                
+                <div class="form-group">
+                  <label class="form-label">Import JSON Database Backup</label>
+                  <div class="upload-dropzone" id="import-dropzone">
+                    <div class="upload-icon">📤</div>
+                    <p style="font-size: var(--text-xs); font-weight:600;">Drag & drop .json files here or click to select</p>
+                    <input type="file" id="import-file-input" accept=".json" style="display:none;" aria-label="Import Backup File">
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: var(--spacing-3); margin-top: var(--spacing-4);">
+                  <button class="btn btn-secondary" id="settings-btn-export-json">📥 Download Database JSON Backup</button>
+                  <button class="btn btn-secondary" id="settings-btn-export-csv">📊 Download CSV Capsule Report</button>
+                  <button class="btn btn-secondary" id="settings-btn-clear-logs" style="border-color: rgba(245, 158, 11, 0.25);">⚡ Clear Activity Logs</button>
+                  <button class="btn btn-secondary" id="settings-btn-wipe" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.25);">🗑️ Wipe Storage to Defaults</button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- Floating Add FAB Button -->
+  <button class="fab" id="global-fab" title="Create new time capsule" aria-label="Create Capsule">+</button>
+
+  <!-- ==============================================
+       MODAL: CREATE CAPSULE BUILDER
+       ============================================== -->
+  <div class="modal-overlay" id="modal-create" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 class="modal-title" id="create-modal-title">📦 Create & Seal Digital Capsule</h2>
+        <button class="modal-close" aria-label="Close Modal">✕</button>
+      </div>
+      
+      <form id="capsule-creation-form">
+        <div class="modal-body">
+          
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="create-title" class="form-label">Capsule Title *</label>
+              <input type="text" id="create-title" class="input-field" placeholder="E.g. Letters to my future self..." required maxlength="80">
+            </div>
+
+            <div class="form-group">
+              <label for="create-category" class="form-label">Category</label>
+              <select id="create-category" class="input-field">
+                <option value="personal">Personal Keep</option>
+                <option value="future-self">Letters to Future Self</option>
+                <option value="predictions">Future Predictions</option>
+                <option value="bucket-list">Bucket List Logs</option>
+                <option value="secret">Confidential Secrets</option>
+                <option value="other">Other Memories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="create-desc" class="form-label">Brief Description</label>
+            <input type="text" id="create-desc" class="input-field" placeholder="A single sentence summary..." maxlength="150">
+          </div>
+
+          <div class="form-group">
+            <label for="create-message" class="form-label">Rich Long Memo Note</label>
+            <textarea id="create-message" class="input-field" placeholder="Write anything you wish to preserve. Text will be fully encrypted until threshold unlock."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="create-unlock-date" class="form-label">Unlock Date *</label>
+              <input type="date" id="create-unlock-date" class="input-field" required>
+            </div>
+
+            <div class="form-group">
+              <label for="create-unlock-time" class="form-label">Unlock Time</label>
+              <input type="time" id="create-unlock-time" class="input-field">
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="create-mood" class="form-label">Sealing Mood</label>
+              <select id="create-mood" class="input-field">
+                <option value="excited">excited 🥳</option>
+                <option value="peaceful" selected>peaceful 🧘</option>
+                <option value="nostalgic">nostalgic 🕰️</option>
+                <option value="hopeful">hopeful 🌈</option>
+                <option value="anxious">anxious 😰</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="create-color" class="form-label">Accent Card Color</label>
+              <input type="color" id="create-color" class="input-field" value="#3b82f6" style="height:42px; padding:0; cursor:pointer;">
+            </div>
+
+            <div class="form-group">
+              <label for="create-icon" class="form-label">Icon / Emoji Representation</label>
+              <input type="text" id="create-icon" class="input-field" value="📦" maxlength="4" style="text-align:center;">
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="create-visibility" class="form-label">Visibility</label>
+              <select id="create-visibility" class="input-field">
+                <option value="private" selected>Private Lock</option>
+                <option value="public">Public Lock</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="create-tags" class="form-label">Tags (comma separated)</label>
+              <input type="text" id="create-tags" class="input-field" placeholder="e.g. 2026, college, wishes">
+            </div>
+
+            <div class="form-group">
+              <label for="create-location" class="form-label">Location (Optional)</label>
+              <input type="text" id="create-location" class="input-field" placeholder="e.g. London, UK">
+            </div>
+          </div>
+
+          <div class="form-group" style="flex-direction:row; gap: var(--spacing-3); align-items:center; margin: var(--spacing-4) 0;">
+            <input type="checkbox" id="create-favorite" style="width: 18px; height: 18px; cursor: pointer;">
+            <label for="create-favorite" class="form-label" style="margin-bottom:0; cursor: pointer; user-select:none;">Pin to Favorites collection</label>
+          </div>
+
+          <!-- Cover Image Dragzone -->
+          <div class="form-group">
+            <label class="form-label">Capsule Cover Banner</label>
+            <div class="upload-dropzone" id="cover-dropzone">
+              <div class="upload-icon">🖼️</div>
+              <p class="upload-status-text" id="cover-status">Drag & drop cover banner image here, or click to browse</p>
+              <input type="file" id="create-cover" accept="image/*" style="display:none;" aria-label="Upload Cover Image">
+            </div>
+          </div>
+
+          <!-- Multiple Gallery Images Dragzone -->
+          <div class="form-group">
+            <label class="form-label">Memory Photo Grid (Multiple)</label>
+            <div class="upload-dropzone" id="gallery-dropzone">
+              <div class="upload-icon">📷</div>
+              <p class="upload-status-text" id="gallery-status">Drag & drop multiple gallery images here</p>
+              <input type="file" id="create-images" accept="image/*" multiple style="display:none;" aria-label="Upload Memory Photos">
+            </div>
+          </div>
+
+          <!-- Audio Voice Recording Section -->
+          <div class="form-group">
+            <label class="form-label">Audio Voice Record Attachment</label>
+            <div class="glass-card" style="padding: var(--spacing-4); background: var(--bg-glass-card); display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4);">
+              <div style="display:flex; align-items:center; gap: var(--spacing-3); flex:1;">
+                <button class="btn btn-secondary btn-icon" id="btn-audio-record-start" title="Start Microphone Recording">🎙️</button>
+                <button class="btn btn-secondary btn-icon" id="btn-audio-record-stop" style="display:none; background:rgba(239,68,68,0.15); border-color:rgba(239,68,68,0.4); color:#ef4444;" title="Stop Recording">🛑</button>
+                <div style="flex:1; height: 36px; overflow:hidden; border-radius: var(--radius-sm); background: var(--bg-glass-input);">
+                  <canvas id="audio-visualizer-canvas" style="width:100%; height:100%;"></canvas>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:var(--spacing-2);">
+                <span id="audio-recording-duration" style="font-size: var(--text-sm); font-weight:700;">00:00</span>
+                <span id="audio-saved-indicator" style="display:none; color:#10b981; font-size:var(--text-xs); font-weight:800;">✓ Cached</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- File Attachment Dragzone -->
+          <div class="form-group">
+            <label class="form-label">Documents File Attachment (PDF, Zip, Doc up to 1.5MB)</label>
+            <div class="upload-dropzone" id="file-dropzone">
+              <div class="upload-icon">📎</div>
+              <p class="upload-status-text" id="file-status">Drag & drop file attachments (PDF, Zip, Doc up to 1.5MB)</p>
+              <input type="file" id="create-file" style="display:none;" aria-label="Upload File Attachment">
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close">Cancel Builder</button>
+          <button type="submit" class="btn btn-primary">Seal Capsule 🔐</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ==============================================
+       MODAL: CAPSULE DETAILED DECRYPTOR
+       ============================================== -->
+  <div class="modal-overlay" id="modal-detail" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-container" style="max-width:760px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="detail-modal-title">📜 Capsule Inspection Room</h2>
+        <button class="modal-close" aria-label="Close Modal" onclick="closeModal('modal-detail')">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Injected via JavaScript dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-detail')">Leave Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Overlay -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- App Bootstrap JS Script (ES6 Modules) -->
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+/* assets/css/responsive.css */
+
+/* Laptop & Desktop adjustments */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet Layouts */
+@media (max-width: 992px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .recent-activity-panel {
+    max-height: 400px;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timeline-track {
+    left: 20px;
+  }
+  
+  .timeline-node {
+    width: 40px;
+    height: 40px;
+    font-size: var(--text-sm);
+  }
+}
+
+/* Mobile Screens */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 70px; /* Leave room for mobile bottom bar */
+  }
+
+  /* Navigation: Convert to mobile sticky bottom bar */
+  nav.sidebar-nav {
+    display: none; /* Hide desktop nav if it exists as sidebar */
+  }
+
+  header.top-header {
+    padding: var(--spacing-3) var(--spacing-4);
+  }
+
+  .container {
+    padding: 0 var(--spacing-4);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-2, .grid-3, .grid-4, .capsule-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Dashboard Hero */
+  .dashboard-hero {
+    padding: var(--spacing-5);
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .dashboard-hero .btn {
+    width: 100%;
+  }
+
+  /* Modal responsive fits */
+  .modal-container {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .modal-body {
+    max-height: calc(100vh - 120px) !important;
+  }
+
+  /* Calendar fits */
+  .calendar-day {
+    padding: var(--spacing-1);
+  }
+
+  .calendar-day-num {
+    font-size: var(--text-xs);
+  }
+
+  .calendar-dot {
+    width: 4px;
+    height: 4px;
+  }
+
+  /* Floating Action Button mobile position */
+  .fab {
+    bottom: 80px !important;
+    right: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-weekday {
+    font-size: 10px;
+  }
+
+  .card-countdown-overlay {
+    padding: var(--spacing-2);
+  }
+
+  .card-countdown-num {
+    font-size: var(--text-xs);
+  }
+
+  .card-countdown-lbl {
+    font-size: 7px;
+  }
+}
